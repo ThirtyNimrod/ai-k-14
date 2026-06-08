@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AgentConfig",
+  "description": "Agent configuration format (Registry stores this). Stub file to be fully defined by Shipra + Ashita in Week 1.",
+  "type": "object",
+  "properties": {
+    "agent_id": {
+      "type": "string",
+      "description": "Unique identifier for the agent"
+    },
+    "version": {
+      "type": "integer",
+      "description": "Auto-incrementing version number"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when this config version was committed"
+    },
+    "system_prompt": {
+      "type": "string",
+      "description": "The system instructions/prompt for the agent"
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "description": "Tool definition including name, description, parameters schema"
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Arbitrary metadata associated with this version (e.g. rationale, creator)"
+    }
+  },
+  "required": ["agent_id", "version", "system_prompt", "tools"]
+}

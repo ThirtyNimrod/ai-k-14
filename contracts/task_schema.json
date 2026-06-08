@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TaskItem",
+  "description": "Task suite item format. Stub file to be fully defined by Ashita in Week 1.",
+  "type": "object",
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "description": "Unique identifier for the task"
+    },
+    "task_suite_id": {
+      "type": "string",
+      "description": "Identifier for the task suite this task belongs to"
+    },
+    "input": {
+      "type": "string",
+      "description": "Input prompt or query for the test agent"
+    },
+    "ground_truth": {
+      "type": "string",
+      "description": "Expected correct response or validation criteria"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Additional test metadata"
+    }
+  },
+  "required": ["task_id", "task_suite_id", "input"]
+}

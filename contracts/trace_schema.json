@@ -1,0 +1,53 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ExecutionTrace",
+  "description": "Execution trace format (TaskRunner output). Stub file to be fully defined by Shipra in Week 1.",
+  "type": "object",
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "description": "Unique identifier for the loop run"
+    },
+    "agent_id": {
+      "type": "string",
+      "description": "Identifier of the agent being evaluated"
+    },
+    "task_id": {
+      "type": "string",
+      "description": "Identifier of the task being executed"
+    },
+    "version": {
+      "type": "integer",
+      "description": "Configuration version of the agent"
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "step_number": { "type": "integer" },
+          "thought": { "type": "string" },
+          "tool_calls": { "type": "array", "items": { "type": "object" } },
+          "observation": { "type": "string" }
+        },
+        "required": ["step_number"]
+      }
+    },
+    "output": {
+      "type": "string",
+      "description": "Final output from the agent"
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "tokens_used": { "type": "integer" },
+        "latency_ms": { "type": "integer" }
+      }
+    },
+    "success": {
+      "type": "boolean",
+      "description": "Whether the agent successfully completed the task"
+    }
+  },
+  "required": ["run_id", "agent_id", "task_id", "success"]
+}
